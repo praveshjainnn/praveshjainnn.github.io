@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pravesh Jain</title>
+<meta name="description" content="Pravesh Jain — AI ML Engineer. Projects, research, patents and contact." />
+<meta property="og:title" content="Pravesh Jain — AI ML Engineer" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%E2%9A%A1</text></svg>" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<canvas id="bgMesh" aria-hidden="true"></canvas>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav__left">
+    <a href="#home" class="nav__brand"><span class="nav__avatar" id="navAvatar"></span></a>
+    <nav class="nav__links">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#resume">Resume</a>
+    </nav>
+  </div>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">&#9790;</button>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="hero__avatar" id="heroAvatar"><span class="hero__status"></span></div>
+
+    <h1 class="hero__title">
+      Hi, I'm <span class="hero__name">Pravesh Jain</span>
+      <span class="hero__dash">&mdash;</span>
+      <span class="hero__role" id="heroRole">Software Developer</span>
+    </h1>
+
+    <p class="hero__tag" id="heroTagline">Loading…</p>
+
+    <div class="hero__cta">
+      <a class="btn" id="ctaResume" href="#" target="_blank" rel="noopener">
+        <span class="btn__ic">&#128196;</span> Resume / CV
+      </a>
+      <a class="btn" id="ctaContact" href="#contact">
+        <span class="btn__ic">&#9992;</span> Get in touch
+      </a>
+      <a class="btn btn--copy" id="ctaEmail" href="#">
+        <span class="btn__ic">&#9993;</span> <span id="ctaEmailText">email</span>
+        <span class="btn__copy" title="Copy">&#10697;</span>
+      </a>
+    </div>
+
+    <p class="hero__socials-label">Here are my <strong>socials</strong></p>
+    <div class="socials" id="socials"></div>
+  </section>
+
+  <!-- ============ CONTRIBUTIONS ============ -->
+  <section class="contrib" id="contrib">
+    <div class="contrib__scroll">
+      <div class="contrib__months" id="contribMonths"></div>
+      <div class="contrib__grid" id="contribGrid"></div>
+    </div>
+    <div class="contrib__foot">
+      <span id="contribCount">Loading contribution activity…</span>
+      <span class="contrib__legend">Less
+        <i class="lvl lvl0"></i><i class="lvl lvl1"></i><i class="lvl lvl2"></i><i class="lvl lvl3"></i><i class="lvl lvl4"></i>
+        More</span>
+    </div>
+  </section>
+
+  <!-- ============ LEETCODE ============ -->
+  <section class="lcwrap" id="leetcode">
+    <img id="lcCard" alt="LeetCode stats and submission heatmap for praveshjain" loading="lazy" />
+    <div class="lcfoot">
+      <span id="lcNote">Solving problems on LeetCode as <strong>praveshjain</strong></span>
+      <a id="lcLink" href="#" target="_blank" rel="noopener">View profile &rarr;</a>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED / PROJECTS ============ -->
+  <section class="block" id="projects">
+    <div class="block__head block__head--stack">
+      <span class="kicker">Featured</span>
+      <h2>Projects</h2>
+    </div>
+    <div class="fgrid" id="featuredGrid">
+      <div class="fcard fcard--skeleton"></div>
+      <div class="fcard fcard--skeleton"></div>
+    </div>
+
+    <details class="moreproj" id="moreProj">
+      <summary>More projects from GitHub <span class="moreproj__count" id="moreCount"></span></summary>
+      <div class="block__controls block__controls--mt">
+        <input type="search" id="projSearch" class="input" placeholder="Search…" />
+        <select id="projSort" class="input input--select">
+          <option value="featured">Best first</option>
+          <option value="updated">Recently updated</option>
+          <option value="stars">Most stars</option>
+          <option value="name">Name (A–Z)</option>
+          <option value="created">Newest</option>
+        </select>
+      </div>
+      <div class="lang-filter" id="langFilter"></div>
+      <div class="plist" id="projectsGrid"></div>
+      <p class="empty" id="projectsEmpty" hidden>No projects match your search.</p>
+      <a class="viewall" id="viewAllGh" href="#" target="_blank" rel="noopener">View all on GitHub &rarr;</a>
+    </details>
+  </section>
+
+  <!-- ============ WORK / ABOUT ============ -->
+  <section class="block" id="work">
+    <div class="block__head"><h2>About</h2></div>
+    <div class="about">
+      <p id="aboutBio">Loading…</p>
+      <ul class="about__facts">
+        <li><span class="k">Location</span><span class="v" id="factLocation">—</span></li>
+        <li><span class="k">Currently</span><span class="v" id="factRole">—</span></li>
+        <li><span class="k">Education</span><span class="v" id="factEdu">—</span></li>
+      </ul>
+    </div>
+    <h3 class="sub">Skills</h3>
+    <div class="chips" id="langChips"><span class="chip chip--skeleton"></span><span class="chip chip--skeleton"></span></div>
+    <div class="chips chips--mt" id="toolChips"></div>
+
+    <h3 class="sub">Certifications</h3>
+    <div class="certs" id="certsGrid"></div>
+  </section>
+
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="block" id="experience">
+    <div class="block__head"><h2>Experience</h2></div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- ============ RESEARCH & PATENTS ============ -->
+  <section class="block" id="research">
+    <div class="block__head"><h2>Research &amp; Patents</h2></div>
+    <div class="research" id="researchGrid"></div>
+    <h3 class="sub">Achievements</h3>
+    <div class="achieve" id="achieveList"></div>
+  </section>
+
+  <!-- ============ RESUME ============ -->
+  <section class="block" id="resume">
+    <div class="block__head">
+      <h2>Resume</h2>
+      <a class="btn" id="resumeDownload" href="#" download target="_blank" rel="noopener">
+        <span class="btn__ic">&#8595;</span> Download PDF
+      </a>
+    </div>
+    <div class="resume-embed">
+      <object id="resumeObject" data="" type="application/pdf" aria-label="Resume PDF">
+        <p class="muted">Your browser can't display PDFs inline —
+        <a id="resumeFallback" href="#" target="_blank" rel="noopener">open the resume here</a>.</p>
+      </object>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="block" id="contact">
+    <div class="block__head"><h2>Get in touch</h2></div>
+    <p class="muted">Have a role, a project, or just want to say hi? My inbox is open.</p>
+    <a class="contact__mail" id="contactEmail" href="#">email</a>
+    <div class="socials socials--mt" id="socials2"></div>
+  </section>
+
+</main>
+
+<!-- wandering mascot -->
+<div class="mascot" id="mascot" title="beep boop — hi!">
+  <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
+    <g class="mascot__body">
+      <line x1="32" y1="6" x2="32" y2="14" stroke="var(--m-line)" stroke-width="2.5"/>
+      <circle class="mascot__antenna" cx="32" cy="5" r="3.2" fill="var(--m-accent)"/>
+      <rect x="14" y="14" width="36" height="30" rx="10" fill="var(--m-bg)" stroke="var(--m-line)" stroke-width="2.5"/>
+      <g class="mascot__eyes">
+        <circle class="mascot__eye" cx="25" cy="28" r="3.6" fill="var(--m-line)"/>
+        <circle class="mascot__eye" cx="39" cy="28" r="3.6" fill="var(--m-line)"/>
+      </g>
+      <path class="mascot__mouth" d="M27 36 q5 4 10 0" stroke="var(--m-line)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <rect class="mascot__leg mascot__leg--l" x="21" y="44" width="7" height="12" rx="3.5" fill="var(--m-bg)" stroke="var(--m-line)" stroke-width="2.5"/>
+      <rect class="mascot__leg mascot__leg--r" x="36" y="44" width="7" height="12" rx="3.5" fill="var(--m-bg)" stroke="var(--m-line)" stroke-width="2.5"/>
+    </g>
+    <g class="mascot__zzz" opacity="0"><text x="48" y="12" font-size="10" fill="var(--m-line)">z</text><text x="54" y="6" font-size="7" fill="var(--m-line)">z</text></g>
+    <g class="mascot__heart" opacity="0"><text x="26" y="0" font-size="14">❤️</text></g>
+  </svg>
+</div>
+
+<footer class="footer">
+  <span>© <span id="year"></span> Pravesh Jain</span>
+  <a href="#home">Back to top ↑</a>
+</footer>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
